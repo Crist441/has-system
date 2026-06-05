@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hawking's Aid System (HAS) — Workflow & Wireframe</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f0f4f8;
+      color: #1a202c;
+    }
+
+    /* ── Cover ──────────────────────────────────────────────── */
+    .cover {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      text-align: center;
+      padding: 60px 40px 50px;
+    }
+    .cover .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 20px;
+      padding: 6px 18px;
+      font-size: 0.8em;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .cover h1 {
+      font-size: 2.6em;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+    .cover h1 span { color: #63b3ed; }
+    .cover .subtitle {
+      font-size: 1.1em;
+      opacity: 0.75;
+      margin-bottom: 30px;
+    }
+    .cover .meta {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      font-size: 0.85em;
+      opacity: 0.65;
+      flex-wrap: wrap;
+    }
+    .cover .meta span { display: flex; align-items: center; gap: 6px; }
+
+    /* ── Section headers ────────────────────────────────────── */
+    .section-header {
+      background: #2c5364;
+      color: white;
+      padding: 18px 50px;
+      font-size: 1.3em;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-header .num {
+      background: #63b3ed;
+      color: #0f2027;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85em; font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* ── System description ─────────────────────────────────── */
+    .description {
+      background: white;
+      padding: 30px 50px;
+      border-left: 5px solid #63b3ed;
+      margin: 0;
+      line-height: 1.7;
+      font-size: 0.95em;
+      color: #2d3748;
+    }
+    .description strong { color: #2c5364; }
+
+    /* ── WORKFLOW ────────────────────────────────────────────── */
+    .workflow-section { background: #f7fafc; padding: 40px 50px; }
+
+    .workflow-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .wf-row {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .wf-step {
+      background: white;
+      border-radius: 12px;
+      padding: 22px 24px;
+      flex: 1;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      border-top: 4px solid #63b3ed;
+      position: relative;
+    }
+    .wf-step.green  { border-top-color: #48bb78; }
+    .wf-step.orange { border-top-color: #ed8936; }
+    .wf-step.red    { border-top-color: #fc8181; }
+    .wf-step.purple { border-top-color: #9f7aea; }
+    .wf-step.teal   { border-top-color: #38b2ac; }
+
+    .wf-step .step-num {
+      font-size: 0.72em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #a0aec0;
+      margin-bottom: 6px;
+    }
+    .wf-step h3 {
+      font-size: 1em;
+      font-weight: 700;
+      color: #2d3748;
+      margin-bottom: 8px;
+    }
+    .wf-step p {
+      font-size: 0.82em;
+      color: #718096;
+      line-height: 1.55;
+    }
+    .wf-step .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+    }
+    .wf-step .tag {
+      background: #edf2f7;
+      color: #4a5568;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 0.72em;
+      font-weight: 600;
+    }
+
+    .wf-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 0;
+    }
+    .wf-arrow svg { display: block; }
+
+    .wf-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      margin: 8px 0;
+    }
+
+    .wf-legend {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+    .wf-legend-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.78em; color: #718096;
+    }
+    .wf-legend-dot {
+      width: 12px; height: 12px; border-radius: 3px;
+    }
+
+    /* ── CNN Architecture diagram ───────────────────────────── */
+    .cnn-arch {
+      background: #1a202c;
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin: 16px 0 0;
+      overflow-x: auto;
+    }
+    .cnn-arch-title {
+      color: #a0aec0;
+      font-size: 0.75em;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 16px;
+    }
+    .cnn-layers {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 640px;
+    }
+    .cnn-layer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .cnn-block {
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65em;
+      font-weight: 700;
+      color: white;
+      text-align: center;
+      padding: 4px 6px;
+    }
+    .cnn-label {
+      font-size: 0.62em;
+      color: #718096;
+      text-align: center;
+      max-width: 64px;
+      line-height: 1.3;
+    }
+    .cnn-arrow { color: #4a5568; font-size: 1.2em; margin-bottom: 20px; }
+
+    /* ── WIREFRAME ───────────────────────────────────────────── */
+    .wireframe-section { background: #edf2f7; padding: 40px 50px; }
+
+    .wf-label-bar {
+      background: #2d3748;
+      color: white;
+      border-radius: 8px 8px 0 0;
+      padding: 10px 18px;
+      font-size: 0.78em;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot { width:10px;height:10px;border-radius:50%; }
+    .dot.r{background:#fc8181;} .dot.y{background:#f6e05e;} .dot.g{background:#68d391;}
+
+    .screen {
+      background: #1a202c;
+      border-radius: 0 0 12px 12px;
+      padding: 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    }
+
+    /* top bar */
+    .has-topbar {
+      background: #0f2027;
+      border-radius: 8px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .has-logo { color: #63b3ed; font-weight: 800; font-size: 1em; letter-spacing: 0.5px; }
+    .has-status {
+      display: flex; gap: 10px;
+    }
+    .status-pill {
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 0.68em;
+      font-weight: 700;
+    }
+    .status-pill.active { background: #22543d; color: #9ae6b4; }
+    .status-pill.info   { background: #2a4365; color: #90cdf4; }
+
+    /* main layout */
+    .has-main {
+      display: grid;
+      grid-template-columns: 220px 1fr 180px;
+      gap: 14px;
+    }
+
+    /* camera panel */
+    .cam-panel {
+      background: #2d3748;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .cam-header {
+      background: #4a5568;
+      padding: 8px 12px;
+      font-size: 0.7em;
+      color: #e2e8f0;
+      font-weight: 600;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .cam-feed {
+      background: #0f2027;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin: 10px;
+      border-radius: 6px;
+      border: 1px dashed #4a5568;
+    }
+    .face-box {
+      width: 80px; height: 90px;
+      border: 2px solid #63b3ed;
+      border-radius: 8px;
+      position: relative;
+    }
+    .face-box::before, .face-box::after {
+      content: '';
+      position: absolute;
+      width: 12px; height: 6px;
+      background: #63b3ed;
+      border-radius: 3px;
+      top: 28px;
+    }
+    .face-box::before { left: 12px; }
+    .face-box::after  { right: 12px; }
+    .gaze-dot {
+      width: 8px; height: 8px;
+      background: #fc8181;
+      border-radius: 50%;
+      position: absolute;
+      top: 12px; right: 12px;
+      box-shadow: 0 0 6px #fc8181;
+    }
+    .cam-metrics {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .metric {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.65em;
+    }
+    .metric-label { color: #a0aec0; }
+    .metric-val   { color: #63b3ed; font-weight: 700; }
+    .metric-bar {
+      height: 3px;
+      background: #4a5568;
+      border-radius: 2px;
+      margin-top: 2px;
+      overflow: hidden;
+    }
+    .metric-fill {
+      height: 100%;
+      background: #63b3ed;
+      border-radius: 2px;
+    }
+
+    /* center panel */
+    .center-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* text output */
+    .text-output {
+      background: #2d3748;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .text-output-label {
+      font-size: 0.65em;
+      color: #718096;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .text-display {
+      background: #0f2027;
+      border-radius: 6px;
+      padding: 12px;
+      font-size: 0.9em;
+      color: #e2e8f0;
+      min-height: 44px;
+      border: 1px solid #4a5568;
+      letter-spacing: 0.5px;
+    }
+    .cursor {
+      display: inline-block;
+      width: 2px; height: 14px;
+      background: #63b3ed;
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* keyboard */
+    .keyboard {
+      background: #2d3748;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .kbd-label {
+      font-size: 0.65em;
+      color: #718096;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .kbd-row {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 5px;
+      justify-content: center;
+    }
+    .key {
+      background: #4a5568;
+      border-radius: 5px;
+      width: 32px; height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72em;
+      color: #e2e8f0;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      border: 1px solid #718096;
+    }
+    .key.active {
+      background: #63b3ed;
+      color: #0f2027;
+      border-color: #63b3ed;
+      box-shadow: 0 0 10px rgba(99,179,237,0.5);
+    }
+    .key.wide { width: 60px; font-size: 0.62em; }
+    .key.wider { width: 80px; font-size: 0.62em; }
+    .gaze-indicator {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 10px;
+    }
+    .gaze-dir {
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      background: #4a5568;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9em;
+      color: #a0aec0;
+    }
+    .gaze-dir.active { background: #48bb78; color: white; }
+
+    /* right panel */
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .action-panel {
+      background: #2d3748;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .action-label {
+      font-size: 0.65em;
+      color: #718096;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .action-btn {
+      width: 100%;
+      border-radius: 7px;
+      padding: 10px 8px;
+      margin-bottom: 7px;
+      font-size: 0.72em;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      border: none;
+    }
+    .action-btn.speak  { background: #2b6cb0; color: #bee3f8; }
+    .action-btn.clear  { background: #744210; color: #fefcbf; }
+    .action-btn.space  { background: #276749; color: #c6f6d5; }
+    .action-btn.delete { background: #742a2a; color: #fed7d7; }
+    .action-icon { font-size: 1.1em; }
+
+    .cnn-status {
+      background: #2d3748;
+      border-radius: 10px;
+      padding: 14px;
+      flex: 1;
+    }
+    .cnn-status-label {
+      font-size: 0.65em;
+      color: #718096;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .cnn-class-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-bottom: 8px;
+    }
+    .cnn-class-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.65em;
+    }
+    .cnn-class-name { color: #a0aec0; }
+    .cnn-class-pct  { color: #63b3ed; font-weight: 700; }
+    .cnn-bar {
+      height: 4px;
+      background: #4a5568;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .cnn-fill {
+      height: 100%;
+      border-radius: 2px;
+    }
+
+    /* bottom bar */
+    .has-bottom {
+      margin-top: 14px;
+      background: #0f2027;
+      border-radius: 8px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .bottom-info { font-size: 0.65em; color: #718096; }
+    .bottom-info span { color: #63b3ed; font-weight: 600; }
+    .blink-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.65em;
+      color: #a0aec0;
+    }
+    .blink-dot { width: 8px; height: 8px; border-radius: 50%; background: #68d391; box-shadow: 0 0 6px #68d391; }
+
+    /* ── Wireframe annotations ──────────────────────────────── */
+    .annotation-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .annotation-card {
+      background: white;
+      border-radius: 10px;
+      padding: 16px;
+      border-left: 4px solid #63b3ed;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .annotation-card.green { border-left-color: #48bb78; }
+    .annotation-card.orange { border-left-color: #ed8936; }
+    .annotation-title {
+      font-size: 0.8em;
+      font-weight: 700;
+      color: #2d3748;
+      margin-bottom: 6px;
+    }
+    .annotation-body {
+      font-size: 0.75em;
+      color: #718096;
+      line-height: 1.55;
+    }
+
+    /* ── Footer ─────────────────────────────────────────────── */
+    .footer {
+      background: #0f2027;
+      color: #4a5568;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.75em;
+    }
+    .footer span { color: #63b3ed; }
+
+    @media print {
+      body { background: white; }
+      .screen { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     COVER
+══════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="badge">CNN System 1 — MAI 510 Deep Learning</div>
+  <h1>Hawking's <span>Aid</span> System</h1>
+  <p class="subtitle">CNN-Based Assistive Communication for Severe Motor Disabilities</p>
+  <div class="meta">
+    <span>👩‍🎓 Cristina Naramoto</span>
+    <span>📚 Artificial Intelligence / Deep Learning</span>
+    <span>🏛 Atlantis University</span>
+    <span>📅 May 2026</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SYSTEM DESCRIPTION
+══════════════════════════════════════════════ -->
+<div class="description">
+  <strong>Hawking's Aid System (HAS)</strong> is a CNN-based assistive communication platform for individuals with severe motor disabilities such as ALS, spinal cord injuries, or locked-in syndrome. Inspired by the communication aids used by Stephen Hawking, HAS uses a standard webcam to continuously capture the user's face, applies a Convolutional Neural Network to detect <strong>gaze direction</strong>, <strong>blink patterns</strong>, and <strong>facial expressions</strong>, and translates those signals in real time into text and synthesized speech — enabling communication without any physical movement.
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SECTION 1 — WORKFLOW
+══════════════════════════════════════════════ -->
+<div class="section-header">
+  <div class="num">1</div>
+  System Workflow
+</div>
+
+<div class="workflow-section">
+  <div class="workflow-grid">
+
+    <!-- Step 1 -->
+    <div class="wf-step">
+      <div class="step-num">Step 1 — Input</div>
+      <h3>📷 Webcam Frame Capture</h3>
+      <p>The system continuously captures frames from a standard USB or built-in webcam at 30 fps. No specialized hardware is required.</p>
+      <div class="tags">
+        <span class="tag">30 fps</span>
+        <span class="tag">RGB frames</span>
+        <span class="tag">Standard webcam</span>
+      </div>
+    </div>
+
+    <div class="wf-arrow">
+      <svg width="24" height="32" viewBox="0 0 24 32">
+        <line x1="12" y1="0" x2="12" y2="24" stroke="#63b3ed" stroke-width="2"/>
+        <polygon points="6,18 18,18 12,28" fill="#63b3ed"/>
+      </svg>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="wf-step green">
+      <div class="step-num">Step 2 — Preprocessing</div>
+      <h3>🔧 Face Detection & Image Prep</h3>
+      <p>A lightweight face detector (Haar Cascade or MediaPipe) locates the face region. The ROI is cropped, resized to 224×224, and normalized to [0, 1].</p>
+      <div class="tags">
+        <span class="tag">224×224 px</span>
+        <span class="tag">Normalized</span>
+        <span class="tag">ROI crop</span>
+        <span class="tag">MediaPipe</span>
+      </div>
+    </div>
+
+    <div class="wf-arrow">
+      <svg width="24" height="32" viewBox="0 0 24 32">
+        <line x1="12" y1="0" x2="12" y2="24" stroke="#48bb78" stroke-width="2"/>
+        <polygon points="6,18 18,18 12,28" fill="#48bb78"/>
+      </svg>
+    </div>
+
+    <!-- Step 3 — CNN (3 sub-branches) -->
+    <div class="wf-step orange">
+      <div class="step-num">Step 3 — CNN Feature Extraction</div>
+      <h3>🧠 MobileNetV2 Backbone</h3>
+      <p>The preprocessed face image passes through a fine-tuned MobileNetV2 backbone. Convolutional layers extract spatial features from eye regions, eyelids, and facial muscles. Three parallel classification heads output independent predictions.</p>
+      <div class="tags">
+        <span class="tag">MobileNetV2</span>
+        <span class="tag">Transfer learning</span>
+        <span class="tag">3 output heads</span>
+        <span class="tag">Softmax</span>
+      </div>
+
+      <!-- CNN architecture mini-diagram -->
+      <div class="cnn-arch">
+        <div class="cnn-arch-title">CNN Architecture — Layer Flow</div>
+        <div class="cnn-layers">
+          <div class="cnn-layer">
+            <div class="cnn-block" style="background:#2b6cb0;width:48px;height:64px;">Input<br/>224²</div>
+            <div class="cnn-label">Image input</div>
+          </div>
+          <div class="cnn-arrow">→</div>
+          <div class="cnn-layer">
+            <div class="cnn-block" style="background:#285e61;width:44px;height:56px;">Conv<br/>×16</div>
+            <div class="cnn-label">Bottleneck blocks</div>
+          </div>
+          <div class="cnn-arrow">→</div>
+          <div class="cnn-layer">
+            <div class="cnn-block" style="background:#285e61;width:40px;height:48px;">Conv<br/>×24</div>
+            <div class="cnn-label">Spatial features</div>
+          </div>
+          <div class="cnn-arrow">→</div>
+          <div class="cnn-layer">
+            <div class="cnn-block" style="background:#285e61;width:36px;height:40px;">Conv<br/>×32</div>
+            <div class="cnn-label">Eye features</div>
+          </div>
+          <div class="cnn-arrow">→</div>
+          <div class="cnn-layer">
+            <div class="cnn-block" style="background:#6b46c1;width:48px;height:36px;">GAP</div>
+            <div class="cnn-label">Global avg pool</div>
+          </div>
+          <div class="cnn-arrow">→</div>
+          <div class="cnn-layer" style="gap:4px;">
+            <div class="cnn-block" style="background:#744210;width:52px;height:22px;font-size:0.58em;">Gaze Head</div>
+            <div class="cnn-block" style="background:#276749;width:52px;height:22px;font-size:0.58em;">Blink Head</div>
+            <div class="cnn-block" style="background:#742a2a;width:52px;height:22px;font-size:0.58em;">Expr. Head</div>
+            <div class="cnn-label">3 outputs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-arrow">
+      <svg width="24" height="32" viewBox="0 0 24 32">
+        <line x1="12" y1="0" x2="12" y2="24" stroke="#ed8936" stroke-width="2"/>
+        <polygon points="6,18 18,18 12,28" fill="#ed8936"/>
+      </svg>
+    </div>
+
+    <!-- Step 4 — 3 columns -->
+    <div style="margin: 0;">
+      <div style="font-size:0.72em;font-weight:700;color:#a0aec0;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">Step 4 — Classification Output (3 parallel heads)</div>
+      <div class="wf-cols">
+        <div class="wf-step purple" style="margin:0;">
+          <div class="step-num">Head A</div>
+          <h3>👁 Gaze Direction</h3>
+          <p>Classifies eye gaze into 5 directions used for cursor and letter selection.</p>
+          <div class="tags">
+            <span class="tag">Left</span>
+            <span class="tag">Right</span>
+            <span class="tag">Up</span>
+            <span class="tag">Down</span>
+            <span class="tag">Center</span>
+          </div>
+        </div>
+        <div class="wf-step teal" style="margin:0;">
+          <div class="step-num">Head B</div>
+          <h3>😑 Blink Detection</h3>
+          <p>Detects voluntary blink patterns used as selection commands.</p>
+          <div class="tags">
+            <span class="tag">Single blink → select</span>
+            <span class="tag">Double blink → confirm</span>
+            <span class="tag">Long blink → space</span>
+          </div>
+        </div>
+        <div class="wf-step red" style="margin:0;">
+          <div class="step-num">Head C</div>
+          <h3>😊 Expression</h3>
+          <p>Detects smile or neutral state for additional command shortcuts.</p>
+          <div class="tags">
+            <span class="tag">Smile → speak</span>
+            <span class="tag">Neutral → idle</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-arrow">
+      <svg width="24" height="32" viewBox="0 0 24 32">
+        <line x1="12" y1="0" x2="12" y2="24" stroke="#9f7aea" stroke-width="2"/>
+        <polygon points="6,18 18,18 12,28" fill="#9f7aea"/>
+      </svg>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="wf-step">
+      <div class="step-num">Step 5 — Command Mapping Engine</div>
+      <h3>⚙️ Signal → Command Translation</h3>
+      <p>The Command Mapping Engine combines gaze direction and blink signals to navigate a virtual keyboard. Gaze moves the cursor across the key grid; a single blink selects the highlighted letter; a double blink confirms a word; a long blink inserts a space.</p>
+      <div class="tags">
+        <span class="tag">Dwell-time selection</span>
+        <span class="tag">Word prediction</span>
+        <span class="tag">Auto-complete</span>
+        <span class="tag">Debounce filter</span>
+      </div>
+    </div>
+
+    <div class="wf-arrow">
+      <svg width="24" height="32" viewBox="0 0 24 32">
+        <line x1="12" y1="0" x2="12" y2="24" stroke="#63b3ed" stroke-width="2"/>
+        <polygon points="6,18 18,18 12,28" fill="#63b3ed"/>
+      </svg>
+    </div>
+
+    <!-- Step 6 -->
+    <div class="wf-step green">
+      <div class="step-num">Step 6 — Output</div>
+      <h3>🔊 Text Display & Speech Synthesis</h3>
+      <p>Composed text appears on screen in real time. A smile expression or double blink triggers the text-to-speech engine, converting the message to spoken audio. All sessions can be saved as a log file.</p>
+      <div class="tags">
+        <span class="tag">Text-to-speech</span>
+        <span class="tag">Real-time display</span>
+        <span class="tag">Session log</span>
+        <span class="tag">Device control</span>
+      </div>
+    </div>
+
+  </div><!-- /workflow-grid -->
+
+  <div class="wf-legend">
+    <div class="wf-legend-item"><div class="wf-legend-dot" style="background:#63b3ed;"></div> Input / Output</div>
+    <div class="wf-legend-item"><div class="wf-legend-dot" style="background:#48bb78;"></div> Preprocessing</div>
+    <div class="wf-legend-item"><div class="wf-legend-dot" style="background:#ed8936;"></div> CNN Processing</div>
+    <div class="wf-legend-item"><div class="wf-legend-dot" style="background:#9f7aea;"></div> Classification</div>
+    <div class="wf-legend-item"><div class="wf-legend-dot" style="background:#38b2ac;"></div> Blink Detection</div>
+    <div class="wf-legend-item"><div class="wf-legend-dot" style="background:#fc8181;"></div> Expression</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     SECTION 2 — WIREFRAME
+══════════════════════════════════════════════ -->
+<div class="section-header">
+  <div class="num">2</div>
+  Application Wireframe — HAS Interface
+</div>
+
+<div class="wireframe-section">
+
+  <div class="wf-label-bar">
+    <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+    &nbsp; Hawking's Aid System (HAS) — Live Session
+  </div>
+
+  <div class="screen">
+
+    <!-- Top bar -->
+    <div class="has-topbar">
+      <div class="has-logo">⬡ HAS — Hawking's Aid System</div>
+      <div class="has-status">
+        <span class="status-pill active">● CNN Active</span>
+        <span class="status-pill info">Eye Tracking: ON</span>
+        <span class="status-pill info" id="tts-status">TTS: Ready</span>
+      </div>
+    </div>
+
+    <!-- Main layout -->
+    <div class="has-main">
+
+      <!-- LEFT: Camera panel -->
+      <div class="cam-panel">
+        <div class="cam-header">📷 Camera Feed</div>
+        <div class="cam-feed">
+          <div class="face-box">
+            <div class="gaze-dot"></div>
+          </div>
+        </div>
+        <div class="cam-metrics">
+          <div class="metric">
+            <span class="metric-label">Gaze confidence</span>
+            <span class="metric-val">94%</span>
+          </div>
+          <div class="metric-bar"><div class="metric-fill" style="width:94%;"></div></div>
+
+          <div class="metric">
+            <span class="metric-label">Blink detection</span>
+            <span class="metric-val">88%</span>
+          </div>
+          <div class="metric-bar"><div class="metric-fill" style="width:88%;background:#48bb78;"></div></div>
+
+          <div class="metric">
+            <span class="metric-label">Expression</span>
+            <span class="metric-val">Neutral</span>
+          </div>
+          <div class="metric-bar"><div class="metric-fill" style="width:72%;background:#ed8936;"></div></div>
+
+          <div class="metric">
+            <span class="metric-label">FPS</span>
+            <span class="metric-val">28 fps</span>
+          </div>
+          <div class="metric-bar"><div class="metric-fill" style="width:93%;background:#9f7aea;"></div></div>
+        </div>
+      </div>
+
+      <!-- CENTER: Text + Keyboard -->
+      <div class="center-panel">
+
+        <div class="text-output">
+          <div class="text-output-label">Message Output</div>
+          <div class="text-display" id="text-display">
+            <span class="cursor"></span>
+          </div>
+        </div>
+
+        <div class="keyboard">
+          <div class="kbd-label">Virtual Keyboard — Gaze Controlled</div>
+          <div class="kbd-row">
+            <div class="key">Q</div><div class="key">W</div><div class="key">E</div>
+            <div class="key">R</div><div class="key">T</div><div class="key">Y</div>
+            <div class="key">U</div><div class="key">I</div><div class="key">O</div>
+            <div class="key">P</div>
+          </div>
+          <div class="kbd-row">
+            <div class="key">A</div><div class="key">S</div><div class="key">D</div>
+            <div class="key">F</div><div class="key">G</div><div class="key">H</div>
+            <div class="key active">J</div><div class="key">K</div><div class="key">L</div>
+          </div>
+          <div class="kbd-row">
+            <div class="key">Z</div><div class="key">X</div><div class="key">C</div>
+            <div class="key">V</div><div class="key">B</div><div class="key">N</div>
+            <div class="key">M</div>
+          </div>
+          <div class="kbd-row" style="margin-top:6px;">
+            <div class="key wide">123</div>
+            <div class="key wider">SPACE</div>
+            <div class="key wide">⌫ DEL</div>
+          </div>
+          <div class="gaze-indicator">
+            <div class="gaze-dir">↖</div>
+            <div class="gaze-dir active">↑</div>
+            <div class="gaze-dir">↗</div>
+            <div class="gaze-dir active">←</div>
+            <div class="gaze-dir" style="background:#2b6cb0;color:white;">●</div>
+            <div class="gaze-dir">→</div>
+            <div class="gaze-dir">↙</div>
+            <div class="gaze-dir">↓</div>
+            <div class="gaze-dir">↘</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Actions + CNN status -->
+      <div class="right-panel">
+
+        <div class="action-panel">
+          <div class="action-label">Commands</div>
+          <button class="action-btn speak" id="speak-btn" onclick="speakText()"><span class="action-icon">🔊</span> Speak Text</button>
+          <button class="action-btn space"><span class="action-icon">␣</span> Add Space</button>
+          <button class="action-btn delete"><span class="action-icon">⌫</span> Delete</button>
+          <button class="action-btn clear"><span class="action-icon">🗑</span> Clear All</button>
+        </div>
+
+        <div class="cnn-status">
+          <div class="cnn-status-label">CNN Predictions</div>
+          <div class="cnn-class-item">
+            <div class="cnn-class-row"><span class="cnn-class-name">Gaze: Right</span><span class="cnn-class-pct">72%</span></div>
+            <div class="cnn-bar"><div class="cnn-fill" style="width:72%;background:#63b3ed;"></div></div>
+          </div>
+          <div class="cnn-class-item">
+            <div class="cnn-class-row"><span class="cnn-class-name">Gaze: Center</span><span class="cnn-class-pct">18%</span></div>
+            <div class="cnn-bar"><div class="cnn-fill" style="width:18%;background:#63b3ed;"></div></div>
+          </div>
+          <div class="cnn-class-item">
+            <div class="cnn-class-row"><span class="cnn-class-name">Blink: None</span><span class="cnn-class-pct">91%</span></div>
+            <div class="cnn-bar"><div class="cnn-fill" style="width:91%;background:#48bb78;"></div></div>
+          </div>
+          <div class="cnn-class-item">
+            <div class="cnn-class-row"><span class="cnn-class-name">Expr: Neutral</span><span class="cnn-class-pct">83%</span></div>
+            <div class="cnn-bar"><div class="cnn-fill" style="width:83%;background:#ed8936;"></div></div>
+          </div>
+          <div class="cnn-class-item">
+            <div class="cnn-class-row"><span class="cnn-class-name">Model latency</span><span class="cnn-class-pct">34ms</span></div>
+            <div class="cnn-bar"><div class="cnn-fill" style="width:34%;background:#9f7aea;"></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /has-main -->
+
+    <!-- Bottom bar -->
+    <div class="has-bottom">
+      <div class="bottom-info">Session: <span id="session-time">00:00:00</span> &nbsp;|&nbsp; Words typed: <span id="word-count">0</span> &nbsp;|&nbsp; Last spoken: <span id="last-spoken">-</span></div>
+      <div class="blink-indicator">
+        <div class="blink-dot"></div>
+        Blink to select
+      </div>
+    </div>
+
+  </div><!-- /screen -->
+
+  <!-- Wireframe annotations -->
+  <div class="annotation-grid">
+    <div class="annotation-card">
+      <div class="annotation-title">📷 Camera Panel (Left)</div>
+      <div class="annotation-body">Live webcam feed with face bounding box overlay. Displays real-time CNN confidence metrics for gaze, blink, and expression detection. FPS counter shows system performance.</div>
+    </div>
+    <div class="annotation-card green">
+      <div class="annotation-title">⌨️ Virtual Keyboard (Center)</div>
+      <div class="annotation-body">Gaze-controlled keyboard. The active key is highlighted in blue as the user's gaze lands on it. A single blink selects the letter. Gaze direction arrows show current eye position.</div>
+    </div>
+    <div class="annotation-card orange">
+      <div class="annotation-title">🔊 Actions & CNN Status (Right)</div>
+      <div class="annotation-body">Quick command buttons triggered by expression or blink shortcuts. CNN prediction panel shows live probability scores for each output head in real time.</div>
+    </div>
+  </div>
+
+</div><!-- /wireframe-section -->
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<div class="footer">
+  <span>Hawking's Aid System (HAS)</span> — CNN System 1 &nbsp;|&nbsp;
+  MAI 510 Deep Learning &nbsp;|&nbsp; Cristina Naramoto &nbsp;|&nbsp; Atlantis University &nbsp;|&nbsp; May 2026
+</div>
+
+
+<script>
+  let message = '';
+  let startTime = Date.now();
+
+  setInterval(() => {
+    const elapsed = Math.floor((Date.now() - startTime) / 1000);
+    const h = String(Math.floor(elapsed / 3600)).padStart(2, '0');
+    const m = String(Math.floor((elapsed % 3600) / 60)).padStart(2, '0');
+    const s = String(elapsed % 60).padStart(2, '0');
+    const el = document.getElementById('session-time');
+    if (el) el.textContent = h + ':' + m + ':' + s;
+  }, 1000);
+
+  function updateDisplay() {
+    const display = document.getElementById('text-display');
+    if (display) {
+      display.innerHTML = message + '<span class="cursor"></span>';
+      const wc = document.getElementById('word-count');
+      if (wc) wc.textContent = message.trim() ? message.trim().split(/\s+/).length : 0;
+    }
+  }
+
+  function typeKey(key) {
+    if (key === '123') return;
+    message += key;
+    updateDisplay();
+  }
+
+  function deleteKey() {
+    message = message.slice(0, -1);
+    updateDisplay();
+  }
+
+  function clearText() {
+    message = '';
+    updateDisplay();
+  }
+
+  function speakText() {
+    if (!message.trim()) { alert('Please type a message first!'); return; }
+    if (!window.speechSynthesis) { alert('TTS not supported.'); return; }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(message);
+    utterance.lang = 'en-US';
+    utterance.rate = 0.9;
+    const btn = document.getElementById('speak-btn');
+    const tts = document.getElementById('tts-status');
+    utterance.onstart = () => {
+      if (btn) btn.textContent = '🔊 Speaking...';
+      if (tts) { tts.textContent = 'TTS: Speaking'; tts.style.background = '#22543d'; }
+      const ls = document.getElementById('last-spoken');
+      if (ls) ls.textContent = '"' + message + '"';
+    };
+    utterance.onend = () => {
+      if (btn) btn.innerHTML = '<span class="action-icon">🔊</span> Speak Text';
+      if (tts) { tts.textContent = 'TTS: Ready'; tts.style.background = ''; }
+    };
+    window.speechSynthesis.speak(utterance);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Backspace') { deleteKey(); e.preventDefault(); }
+    else if (e.key === 'Enter') { speakText(); }
+    else if (e.key.length === 1) { typeKey(e.key.toUpperCase()); }
+  });
+
+  // Make keys clickable
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.key').forEach(key => {
+      const letter = key.textContent.trim();
+      key.style.cursor = 'pointer';
+      key.addEventListener('click', () => {
+        if (letter === 'SPACE') typeKey(' ');
+        else if (letter === '⌫ DEL') deleteKey();
+        else if (letter !== '123') typeKey(letter);
+      });
+    });
+  });
+</script>
+</body>
+</html>
